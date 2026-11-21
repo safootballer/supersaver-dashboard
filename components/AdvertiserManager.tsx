@@ -12,6 +12,7 @@ type Advertiser = {
   website: string | null
   phone: string | null
   isActive: boolean
+  createdBy: string | null
   createdAt: string
   _count: { coupons: number }
 }
@@ -171,10 +172,17 @@ export function AdvertiserManager() {
                     <td style={{ padding: '0.65rem 1rem', color: 'rgba(255,255,255,0.6)', fontSize: '0.78rem' }}>{a.category}</td>
                     <td style={{ padding: '0.65rem 1rem', textAlign: 'center' }}>{a._count.coupons}</td>
                     <td style={{ padding: '0.65rem 1rem' }}>
-                      <span className={a.isActive ? 'badge-yellow' : 'badge-off'}>{a.isActive ? 'Active' : 'Disabled'}</span>
+                      {a.isActive
+                        ? <span className="badge-yellow">Active</span>
+                        : a.createdBy === 'self'
+                          ? <span style={{ display: 'inline-block', background: 'rgba(230,254,0,0.15)', color: '#e6fe00', border: '1px solid rgba(230,254,0,0.4)', fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: '0.62rem', letterSpacing: '0.1em', textTransform: 'uppercase', padding: '2px 9px', borderRadius: 20 }}>Pending</span>
+                          : <span className="badge-off">Disabled</span>}
                     </td>
                     <td style={{ padding: '0.65rem 1rem' }}>
                       <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                        {!a.isActive && a.createdBy === 'self' && (
+                          <button className="btn-yellow" style={{ fontSize: '0.68rem', padding: '0.3rem 0.7rem' }} onClick={() => toggleActive(a)}>✓ Approve</button>
+                        )}
                         <button className="btn-ghost" style={{ fontSize: '0.68rem', padding: '0.3rem 0.6rem' }} onClick={() => loginAs(a.id)}>Log in as</button>
                         <button className="btn-ghost" style={{ fontSize: '0.68rem', padding: '0.3rem 0.6rem' }} onClick={() => resetPassword(a)}>Reset PW</button>
                         <button className="btn-ghost" style={{ fontSize: '0.68rem', padding: '0.3rem 0.6rem' }} onClick={() => toggleActive(a)}>{a.isActive ? 'Disable' : 'Enable'}</button>

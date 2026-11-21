@@ -21,7 +21,7 @@ export async function GET() {
     orderBy: { createdAt: 'desc' },
     select: {
       id: true, businessName: true, email: true, category: true,
-      website: true, phone: true, isActive: true, createdAt: true,
+      website: true, phone: true, isActive: true, createdBy: true, createdAt: true,
       _count: { select: { coupons: true } },
     },
   })

@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { signIn } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 
 export function LoginForm() {
   const router = useRouter()
@@ -53,8 +54,9 @@ export function LoginForm() {
         </button>
       </form>
 
-      <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.72rem', marginTop: '1.5rem', textAlign: 'center' }}>
-        Don’t have an account? Accounts are created by the site administrator.
+      <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.82rem', marginTop: '1.5rem', textAlign: 'center' }}>
+        Don’t have an account?{' '}
+        <Link href="/register" style={{ color: '#2ca3ee', fontWeight: 600 }}>Register here</Link>
       </p>
     </div>
   )
