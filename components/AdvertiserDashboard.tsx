@@ -87,6 +87,14 @@ export function AdvertiserDashboard({ category, businessName }: { category: stri
       {/* Upload panel */}
       <div className="glass-card" style={{ padding: '1.5rem', marginTop: '1.5rem' }}>
         <h2 style={{ fontWeight: 800, fontSize: '1.15rem', color: '#fff', marginBottom: '1rem' }}>Upload New Coupon</h2>
+
+        {/* Landscape guidance */}
+        <div className="alert-info" style={{ marginBottom: '1.25rem', lineHeight: 1.6 }}>
+          <strong style={{ color: '#e6fe00' }}>📐 Please upload LANDSCAPE (wide) coupons.</strong><br />
+          Your coupon shows as a wide voucher/gift-card banner on the website, so it must be wider than it is tall.<br />
+          <strong style={{ color: '#fff' }}>Recommended size:</strong> 1200 × 600 px (2:1 ratio). Also fine: 1200 × 500 px or 1000 × 500 px.<br />
+          <strong style={{ color: '#fff' }}>Format:</strong> PNG only. Portrait (tall) or square images will look stretched or cut off.
+        </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
           <div>
             <label className="field-label">Category</label>
@@ -106,7 +114,7 @@ export function AdvertiserDashboard({ category, businessName }: { category: stri
           <input ref={inputRef} className="input-field" type="file" accept="image/png" multiple onChange={onPick}
             style={{ padding: '0.5rem' }} />
           <p style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.35)', marginTop: '0.4rem' }}>
-            Recommended: 1080 × 1080 px (square) or 1080 × 1350 px. PNG only. No size limit.
+            Landscape (wide) PNG — recommended 1200 × 600 px. No file-size limit.
           </p>
         </div>
 
