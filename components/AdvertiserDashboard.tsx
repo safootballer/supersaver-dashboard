@@ -33,11 +33,11 @@ export function AdvertiserDashboard({ category, businessName }: { category: stri
 
   function onPick(e: React.ChangeEvent<HTMLInputElement>) {
     const picked = Array.from(e.target.files || [])
-    const pngs = picked.filter((f) => f.type === 'image/png')
-    if (pngs.length !== picked.length) {
-      setMsg({ type: 'error', text: 'Only PNG images are accepted. Non-PNG files were skipped.' })
+    const ok = picked.filter((f) => f.type === 'image/png' || f.type === 'image/jpeg')
+    if (ok.length !== picked.length) {
+      setMsg({ type: 'error', text: 'Only PNG or JPG images are accepted. Other files were skipped.' })
     }
-    setFiles(pngs)
+    setFiles(ok)
   }
 
   async function upload() {
@@ -88,12 +88,66 @@ export function AdvertiserDashboard({ category, businessName }: { category: stri
       <div className="glass-card" style={{ padding: '1.5rem', marginTop: '1.5rem' }}>
         <h2 style={{ fontWeight: 800, fontSize: '1.15rem', color: '#fff', marginBottom: '1rem' }}>Upload New Coupon</h2>
 
-        {/* Landscape guidance */}
-        <div className="alert-info" style={{ marginBottom: '1.25rem', lineHeight: 1.6 }}>
-          <strong style={{ color: '#e6fe00' }}>📐 Please upload LANDSCAPE (wide) coupons.</strong><br />
-          Your coupon shows as a wide voucher/gift-card banner on the website, so it must be wider than it is tall.<br />
-          <strong style={{ color: '#fff' }}>Recommended size:</strong> 1200 × 600 px (2:1 ratio). Also fine: 1200 × 500 px or 1000 × 500 px.<br />
-          <strong style={{ color: '#fff' }}>Format:</strong> PNG only. Portrait (tall) or square images will look stretched or cut off.
+        {/* ── Coupon Design Guidelines ───────────────────────────── */}
+        <div style={{
+          marginBottom: '1.5rem', border: '1px solid rgba(44,163,238,0.3)', borderRadius: 12,
+          background: 'rgba(8,24,48,0.55)', overflow: 'hidden',
+        }}>
+          <div style={{ background: 'rgba(44,163,238,0.15)', padding: '0.7rem 1rem', borderBottom: '1px solid rgba(44,163,238,0.25)' }}>
+            <strong style={{ color: '#e6fe00', fontSize: '0.95rem', letterSpacing: '0.02em' }}>📐 How to design your coupon</strong>
+          </div>
+
+          <div style={{ padding: '1.1rem 1rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '1.25rem', alignItems: 'center' }}>
+            {/* Visual safe-zone diagram (2:1 canvas) */}
+            <div>
+              <div style={{
+                width: '100%', aspectRatio: '2 / 1', background: 'linear-gradient(135deg,#0b2b4a,#07203f)',
+                border: '2px solid #2ca3ee', borderRadius: 8, position: 'relative',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+              }}>
+                <div style={{
+                  position: 'absolute', inset: '12%', border: '2px dashed rgba(230,254,0,0.6)', borderRadius: 5,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
+                }}>
+                  <span style={{ color: 'rgba(230,254,0,0.85)', fontSize: '0.62rem', fontWeight: 700, lineHeight: 1.3, letterSpacing: '0.04em' }}>
+                    LOGO · OFFER · CODE<br />keep inside this area
+                  </span>
+                </div>
+                <span style={{ position: 'absolute', top: 4, left: 7, color: 'rgba(255,255,255,0.45)', fontSize: '0.56rem', fontWeight: 600 }}>1200 px</span>
+                <span style={{ position: 'absolute', bottom: 4, right: 7, color: 'rgba(255,255,255,0.45)', fontSize: '0.56rem', fontWeight: 600 }}>600 px</span>
+              </div>
+              <p style={{ textAlign: 'center', fontSize: '0.68rem', color: 'rgba(255,255,255,0.4)', marginTop: '0.45rem' }}>
+                Landscape · 2:1 ratio
+              </p>
+            </div>
+
+            {/* Spec list */}
+            <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.8)', lineHeight: 1.65 }}>
+              <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.3rem' }}>
+                <span style={{ color: '#4ade80' }}>✓</span>
+                <span><strong style={{ color: '#fff' }}>Size:</strong> make your coupon <strong style={{ color: '#e6fe00' }}>1200 × 600 px</strong> (wide / landscape, 2:1).</span>
+              </div>
+              <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.3rem' }}>
+                <span style={{ color: '#4ade80' }}>✓</span>
+                <span><strong style={{ color: '#fff' }}>Format:</strong> PNG (or high-quality JPG).</span>
+              </div>
+              <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.3rem' }}>
+                <span style={{ color: '#4ade80' }}>✓</span>
+                <span><strong style={{ color: '#fff' }}>Safe area:</strong> keep your logo, offer and code inside the dashed box — leave a margin so nothing is trimmed on small screens.</span>
+              </div>
+              <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.3rem' }}>
+                <span style={{ color: '#4ade80' }}>✓</span>
+                <span><strong style={{ color: '#fff' }}>Text:</strong> big and high-contrast — one clear offer per coupon.</span>
+              </div>
+              <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <span style={{ color: '#f87171' }}>✗</span>
+                <span>Avoid tall/portrait or square images, tiny text, or important details at the very edges.</span>
+              </div>
+              <p style={{ fontSize: '0.74rem', color: 'rgba(255,255,255,0.55)', marginTop: '0.6rem', borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '0.5rem' }}>
+                <strong style={{ color: '#e6fe00' }}>Please design to 1200 × 600 (2:1).</strong> Images that aren’t landscape may appear cropped or with blank edges on the website.
+              </p>
+            </div>
+          </div>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
           <div>
@@ -110,11 +164,11 @@ export function AdvertiserDashboard({ category, businessName }: { category: stri
         </div>
 
         <div style={{ marginTop: '1rem' }}>
-          <label className="field-label">PNG Image(s) — you can select several at once</label>
-          <input ref={inputRef} className="input-field" type="file" accept="image/png" multiple onChange={onPick}
+          <label className="field-label">Coupon Image(s) — PNG or JPG, you can select several at once</label>
+          <input ref={inputRef} className="input-field" type="file" accept="image/png,image/jpeg" multiple onChange={onPick}
             style={{ padding: '0.5rem' }} />
           <p style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.35)', marginTop: '0.4rem' }}>
-            Landscape (wide) PNG — recommended 1200 × 600 px. No file-size limit.
+            Landscape (wide) PNG or JPG — recommended 1200 × 600 px. No file-size limit.
           </p>
         </div>
 
