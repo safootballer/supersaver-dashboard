@@ -7,7 +7,9 @@ cloudinary.config({
   secure: true,
 })
 
-// Upload a PNG (as a base64 data URI) to Cloudinary.
+// Upload a coupon image (PNG or JPG) to Cloudinary, as the advertiser made it.
+// No resizing/cropping is applied — advertisers design to the recommended
+// 1200 × 600 landscape spec shown on the dashboard.
 // Returns the public URL + the public_id (so we can delete it later).
 export async function uploadCouponImage(
   dataUri: string,
@@ -17,7 +19,6 @@ export async function uploadCouponImage(
   const res = await cloudinary.uploader.upload(dataUri, {
     folder,
     resource_type: 'image',
-    format: 'png',
   })
   return { url: res.secure_url, publicId: res.public_id }
 }
