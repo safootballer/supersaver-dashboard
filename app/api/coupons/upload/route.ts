@@ -27,13 +27,13 @@ export async function POST(req: NextRequest) {
   if (!isCategory(category)) {
     return NextResponse.json({ error: 'Invalid category' }, { status: 400 })
   }
-  if (file.type !== 'image/png') {
-    return NextResponse.json({ error: 'Only PNG images are allowed' }, { status: 400 })
+  if (file.type !== 'image/png' && file.type !== 'image/jpeg') {
+    return NextResponse.json({ error: 'Only PNG or JPG images are allowed' }, { status: 400 })
   }
 
-  // Convert to base64 data URI for Cloudinary
+  // Convert to base64 data URI for Cloudinary (keep the original type)
   const bytes = Buffer.from(await file.arrayBuffer())
-  const dataUri = `data:image/png;base64,${bytes.toString('base64')}`
+  const dataUri = `data:${file.type};base64,${bytes.toString('base64')}`
 
   let uploaded
   try {
