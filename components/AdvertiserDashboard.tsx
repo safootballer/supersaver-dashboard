@@ -98,10 +98,11 @@ export function AdvertiserDashboard({ category, businessName }: { category: stri
           </div>
 
           <div style={{ padding: '1.1rem 1rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '1.25rem', alignItems: 'center' }}>
-            {/* Visual safe-zone diagram (2:1 canvas) */}
+            {/* Visual safe-zone diagram (square canvas) */}
             <div>
               <div style={{
-                width: '100%', aspectRatio: '2 / 1', background: 'linear-gradient(135deg,#0b2b4a,#07203f)',
+                width: '100%', maxWidth: 200, margin: '0 auto', aspectRatio: '1 / 1',
+                background: 'linear-gradient(135deg,#0b2b4a,#07203f)',
                 border: '2px solid #2ca3ee', borderRadius: 8, position: 'relative',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
@@ -113,11 +114,11 @@ export function AdvertiserDashboard({ category, businessName }: { category: stri
                     LOGO · OFFER · CODE<br />keep inside this area
                   </span>
                 </div>
-                <span style={{ position: 'absolute', top: 4, left: 7, color: 'rgba(255,255,255,0.45)', fontSize: '0.56rem', fontWeight: 600 }}>1200 px</span>
-                <span style={{ position: 'absolute', bottom: 4, right: 7, color: 'rgba(255,255,255,0.45)', fontSize: '0.56rem', fontWeight: 600 }}>600 px</span>
+                <span style={{ position: 'absolute', top: 4, left: 7, color: 'rgba(255,255,255,0.45)', fontSize: '0.56rem', fontWeight: 600 }}>800 px</span>
+                <span style={{ position: 'absolute', bottom: 4, right: 7, color: 'rgba(255,255,255,0.45)', fontSize: '0.56rem', fontWeight: 600 }}>800 px</span>
               </div>
               <p style={{ textAlign: 'center', fontSize: '0.68rem', color: 'rgba(255,255,255,0.4)', marginTop: '0.45rem' }}>
-                Landscape · 2:1 ratio
+                Square · 1:1 ratio
               </p>
             </div>
 
@@ -125,7 +126,7 @@ export function AdvertiserDashboard({ category, businessName }: { category: stri
             <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.8)', lineHeight: 1.65 }}>
               <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.3rem' }}>
                 <span style={{ color: '#4ade80' }}>✓</span>
-                <span><strong style={{ color: '#fff' }}>Size:</strong> make your coupon <strong style={{ color: '#e6fe00' }}>1200 × 600 px</strong> (wide / landscape, 2:1).</span>
+                <span><strong style={{ color: '#fff' }}>Size:</strong> make your coupon <strong style={{ color: '#e6fe00' }}>800 × 800 px</strong> (square, 1:1).</span>
               </div>
               <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.3rem' }}>
                 <span style={{ color: '#4ade80' }}>✓</span>
@@ -141,10 +142,10 @@ export function AdvertiserDashboard({ category, businessName }: { category: stri
               </div>
               <div style={{ display: 'flex', gap: '0.5rem' }}>
                 <span style={{ color: '#f87171' }}>✗</span>
-                <span>Avoid tall/portrait or square images, tiny text, or important details at the very edges.</span>
+                <span>Avoid tall/portrait or very wide images, tiny text, or important details at the very edges.</span>
               </div>
               <p style={{ fontSize: '0.74rem', color: 'rgba(255,255,255,0.55)', marginTop: '0.6rem', borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '0.5rem' }}>
-                <strong style={{ color: '#e6fe00' }}>Please design to 1200 × 600 (2:1).</strong> Images that aren’t landscape may appear cropped or with blank edges on the website.
+                <strong style={{ color: '#e6fe00' }}>Please design to 800 × 800 (1:1 square).</strong> Images that aren’t square may appear cropped on the website.
               </p>
             </div>
           </div>
@@ -168,7 +169,7 @@ export function AdvertiserDashboard({ category, businessName }: { category: stri
           <input ref={inputRef} className="input-field" type="file" accept="image/png,image/jpeg" multiple onChange={onPick}
             style={{ padding: '0.5rem' }} />
           <p style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.35)', marginTop: '0.4rem' }}>
-            Landscape (wide) PNG or JPG — recommended 1200 × 600 px. No file-size limit.
+            Square PNG or JPG — recommended 800 × 800 px. No file-size limit.
           </p>
         </div>
 
